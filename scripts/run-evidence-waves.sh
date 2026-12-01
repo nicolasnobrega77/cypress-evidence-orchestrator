@@ -53,7 +53,11 @@ labels=()
 start_worker() {
   local wave="$1" target="$2" shard="$3"
   local label="wave-${wave}-shard-${shard}"
+  local display_offset="${shard}"
+  if [[ "${wave}" == "B" ]]; then display_offset=$((SHARD_COUNT + shard)); fi
+  local xvfb_display=$((99 + display_offset))
   (
+    XVFB_DISPLAY_NUM="${xvfb_display}" \
     EVIDENCE_ROOT="${EVIDENCE_ROOT}" WAVE="${wave}" SHARD_INDEX="${shard}" BASE_URL="${BASE_URL}" \
       "${ROOT_DIR}/node_modules/.bin/cypress" run \
       --headless --browser "${BROWSER}" --spec "${SPEC}" \
@@ -62,7 +66,7 @@ start_worker() {
   ) &
   pids+=("$!")
   labels+=("${label}")
-  log "Worker ${label} iniciado."
+  log "Worker ${label} iniciado com display virtual :${xvfb_display}."
 }
 
 for shard in $(seq 0 $((SHARD_COUNT - 1))); do start_worker A "${TARGET_A}" "${shard}"; done

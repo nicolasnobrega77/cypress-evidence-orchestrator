@@ -13,6 +13,7 @@ shards e correlacionar tela, rede, horário e worker.
 
 - execução agendada em duas ondas;
 - paralelização de workers por shard;
+- display virtual Xvfb exclusivo por worker em Linux/CI;
 - reexecução dos mesmos casos em momentos diferentes;
 - interceptação de request e response;
 - captura de status, duração e correlation ID;

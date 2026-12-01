@@ -1,0 +1,8 @@
+[
+  { "caseId": "CASE-001", "path": "/case/CASE-001", "plannedState": "ACCESSIBLE" },
+  { "caseId": "CASE-002", "path": "/case/CASE-002", "plannedState": "ACCESSIBLE" },
+  { "caseId": "CASE-003", "path": "/case/CASE-003", "plannedState": "EXPIRED" },
+  { "caseId": "CASE-004", "path": "/case/CASE-004", "plannedState": "ACCESSIBLE" },
+  { "caseId": "CASE-005", "path": "/case/CASE-005", "plannedState": "ACCESSIBLE" },
+  { "caseId": "CASE-006", "path": "/case/CASE-006", "plannedState": "EXPIRED" }
+]

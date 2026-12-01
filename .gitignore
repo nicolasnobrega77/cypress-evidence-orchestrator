@@ -1,0 +1,8 @@
+node_modules/
+evidence/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+.env
+*.log
+*.tar.gz

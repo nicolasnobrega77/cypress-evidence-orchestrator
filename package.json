@@ -1,0 +1,18 @@
+{
+  "name": "cypress-evidence-orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratório sintético para coleta temporal de evidências com Cypress, Bash, ondas e shards.",
+  "scripts": {
+    "mock": "node mock/server.mjs",
+    "test:evidence": "bash scripts/run-evidence-waves.sh",
+    "test:single": "cypress run --browser firefox --spec cypress/e2e/timed-access-evidence.cy.js",
+    "sanitize:check": "node scripts/prepublish-check.mjs"
+  },
+  "devDependencies": {
+    "cypress": "^16.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

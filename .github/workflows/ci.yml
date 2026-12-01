@@ -1,0 +1,26 @@
+name: synthetic-evidence-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-evidence-strategy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run sanitize:check
+      - name: Execute two synthetic waves
+        run: BROWSER=electron RUN_ID=ci-run SHARD_COUNT=2 npm run test:evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-cypress-evidence
+          path: evidence/
+          retention-days: 5
